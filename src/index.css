@@ -1,91 +1,467 @@
+/* =========================================================
+   テーマ
+   端末のライト／ダーク設定どちらでも文字が読めるよう、
+   色はすべてここの変数から指定する（文字色と背景色を必ずペアで決める）。
+   ========================================================= */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --text: #222222;
+  --text-sub: #666666;
+  --border: #cccccc;
+  --primary: #4caf50;
+  --primary-text: #ffffff;
+  --btn-bg: #f0f0f0;
+  --btn-text: #222222;
+  --track-bg: #eeeeee;
+  --focus: #000000;
+
+  /* 結果レポート（印刷物と同じ白い紙） */
+  --paper: #ffffff;
+  --paper-text: #222222;
+  --paper-th: #f2f2f2;
+
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-text-size-adjust: 100%;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --surface: #1e1e1e;
+    --text: #eeeeee;
+    --text-sub: #aaaaaa;
+    --border: #555555;
+    --primary: #43a047;
+    --btn-bg: #333333;
+    --btn-text: #eeeeee;
+    --track-bg: #333333;
+    --focus: #ffffff;
+  }
 }
-a:hover {
-  color: #535bf2;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  color: var(--text);
+  background-color: var(--bg);
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* =========================================================
+   レイアウト
+   ========================================================= */
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+.card {
+  width: 100%;
+  max-width: 800px;
+  padding: 40px;
+  text-align: center;
+  color: var(--text);
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* イラストは白背景のPNGなので、ダークモードでも浮かないよう白い台紙にのせる */
+.illust {
+  height: auto;
+  background: #fff;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  line-height: 1.2;
+}
+
+.lead {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.hint {
+  color: var(--text-sub);
+  font-size: 14px;
+  margin: 16px 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* =========================================================
+   ボタン（color と background を必ず両方指定する）
+   ========================================================= */
+.btn {
+  font: inherit;
+  font-size: 16px;
   font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+  padding: 10px 20px;
+  color: var(--btn-text);
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   cursor: pointer;
-  transition: border-color 0.25s;
 }
-button:hover {
-  border-color: #646cff;
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
-button:focus,
+
+.btn-primary {
+  color: var(--primary-text);
+  background: var(--primary);
+  border-color: transparent;
+}
+
+.btn-dark {
+  color: #fff;
+  background: #333;
+  border-color: transparent;
+}
+
+.btn-large {
+  font-size: 24px;
+  padding: 15px 40px;
+}
+
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+/* =========================================================
+   質問画面
+   ========================================================= */
+.progress-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 18px;
+  margin-bottom: 10px;
 }
 
-@media print {
-  body {
-    background: white;
+.progress {
+  height: 10px;
+  margin-bottom: 40px;
+  overflow: hidden;
+  background: var(--track-bg);
+  border-radius: 5px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.question-text {
+  text-wrap: balance;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 40px 0;
+}
+
+.scale {
+  max-width: 600px;
+  margin: 20px auto 40px;
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.scale-track {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 10px;
+  background: linear-gradient(to right, #a1c4fd 0%, #fecfef 50%, #ff9a9e 100%);
+}
+
+.scale-step {
+  flex: 1;
+  height: 70px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.scale-step[aria-pressed="true"] {
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px solid #000;
+}
+
+.scale-step:focus-visible {
+  outline-color: #000;
+}
+
+/* =========================================================
+   結果レポート（端末のテーマに関係なく白い紙）
+   ========================================================= */
+.report {
+  color-scheme: light;
+  padding: 20px;
+  text-align: left;
+  color: var(--paper-text);
+  background: var(--paper);
+  border-radius: 8px;
+}
+
+.report h2,
+.report h3,
+.report h4 {
+  color: var(--paper-text);
+}
+
+.report-name {
+  text-align: right;
+}
+
+.report-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 1.3rem;
+}
+
+.line-chart {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 520 / 320;
+  margin: 16px auto;
+}
+
+.reflection dt {
+  font-weight: normal;
+}
+
+.reflection dd {
+  min-height: 2.5em;
+  margin: 0;
+}
+
+.ego-state-body {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.ego-state-body table {
+  flex: 1;
+}
+
+.ego-state-body img {
+  width: 25%;
+  max-width: 120px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.report table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0;
+}
+
+.report th,
+.report td {
+  padding: 6px 8px;
+  vertical-align: top;
+  border: 1px solid #333;
+  white-space: pre-line;
+}
+
+.report th {
+  width: 22%;
+  text-align: left;
+  white-space: nowrap;
+  background: var(--paper-th);
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* =========================================================
+   スマホ
+   ========================================================= */
+@media (max-width: 600px) {
+  .page {
+    padding: 8px;
+    align-items: flex-start;
   }
 
-  button {
+  .card {
+    padding: 20px 14px;
+  }
+
+  .app-header h1 {
+    font-size: 1.7rem;
+  }
+
+  .header-types {
+    width: 150px;
+  }
+
+  .question-text {
+    font-size: 22px;
+    margin: 28px 0;
+  }
+
+  .scale-track {
+    gap: 2px;
+    padding: 6px;
+  }
+
+  .scale-step {
+    height: 60px;
+  }
+
+  .report {
+    padding: 14px 10px;
+  }
+
+  .report-title {
+    font-size: 1.1rem;
+  }
+
+  .ego-state-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ego-state-body img {
     display: none;
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* =========================================================
+   印刷（A4）
+   ========================================================= */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  :root,
+  body,
+  .page,
+  .card {
+    color: #000;
+    background: #fff;
+  }
+
+  .page {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .card {
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .report {
+    padding: 0;
   }
 
   .no-print {
-    display: none;
-  }
-
-  .print-area {
-    width: 100%;
-    margin: 0;
-  }
-
-  h1, h2, h3 {
-    page-break-after: avoid;
+    display: none !important;
   }
 
   .page-break {
-    page-break-before: always;
+    break-before: page;
+  }
+
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  .report table {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .report h3 {
+    font-size: 15px;
+    margin: 14px 0 6px;
+  }
+
+  .report li {
+    font-size: 11px;
+  }
+
+  .ego-state {
+    break-inside: avoid;
+  }
+
+  .report h4 {
+    font-size: 13px;
+    margin: 8px 0 2px;
+  }
+
+  .ego-state-body img {
+    display: block;
+    width: 9%;
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr 1fr;
   }
 }

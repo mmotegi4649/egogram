@@ -1,7 +1,11 @@
+/** エゴグラムの5尺度（グラフの並び順） */
+export const SCALES = ["CP", "NP", "A", "FC", "AC"] as const;
+export type Scale = (typeof SCALES)[number];
+
 export type Question = {
   id: number;
   text: string;
-  scale: "CP" | "NP" | "A" | "FC" | "AC";
+  scale: Scale;
 };
 
 export const questions: Question[] = [

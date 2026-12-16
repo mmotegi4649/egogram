@@ -1,13 +1,21 @@
-type Scores = {
-  CP: number;
-  NP: number;
-  A: number;
-  FC: number;
-  AC: number;
-};
+import { questions, SCALES, type Scale } from "../data/questions";
+
+/** 尺度ごとの得点（各10問 × 1〜10点 = 10〜100点） */
+export type Scores = Record<Scale, number>;
+
+/** 質問ID → 回答値 (1〜10) */
+export type Answers = Record<number, number>;
 
 const HIGH = 80;
 const LOW = 50;
+
+export function calcScores(answers: Answers): Scores {
+  const scores = Object.fromEntries(SCALES.map((s) => [s, 0])) as Scores;
+  for (const q of questions) {
+    scores[q.scale] += answers[q.id] ?? 0;
+  }
+  return scores;
+}
 
 export function generateComment(scores: Scores): string[] {
   const comments: string[] = [];

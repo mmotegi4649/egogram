@@ -1,73 +1,38 @@
-# React + TypeScript + Vite
+# エゴグラム診断（教育用）
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+50問の質問に10段階で答えると、5つの自我状態（CP / NP / A / FC / AC）の傾向をグラフとコメントで表示する、学習用のエゴグラム診断アプリです。結果はA4両面2ページで印刷・PDF保存できます。
 
-Currently, two official plugins are available:
+公開URL: https://mmotegi4649.github.io/egogram/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- スマホではタップ、パソコンでは左右の矢印キー＋Enterで回答できます。
+- 端末のライト／ダークモードどちらでも表示できます（結果レポートは印刷物と同じ白い紙で表示）。
+- ホーム画面に追加すると、アプリとしてアイコン付きで起動できます（PWA）。
 
-## React Compiler
+## 開発
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # 開発サーバー
+npm run build    # dist/ にビルド
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`main` ブランチに push すると、GitHub Actions で GitHub Pages に自動デプロイされます。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## ファイル構成
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+  App.tsx                画面の切り替えと回答データの管理
+  index.css              色テーマ・レイアウト・印刷用スタイル
+  screens/               各画面（スタート／質問／確認／結果）
+  components/            ヘッダー、折れ線グラフ
+  hooks/useKeydown.ts    キーボード操作
+  data/questions.ts      質問文と尺度
+  data/egoStates.ts      結果レポートの「５つの自我状態」解説
+  utils/diagnosis.ts     得点計算と診断コメント
+public/                  イラスト・アプリアイコン
+src-tauri/               デスクトップアプリ版（Tauri）
+```
+
+アプリアイコンを変えるときは `public/icon-192.png`・`icon-512.png`・`apple-touch-icon.png`（180×180）・`favicon-32.png` を差し替えてください。
